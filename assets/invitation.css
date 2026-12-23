@@ -34,6 +34,9 @@ svg { display: block; flex-shrink: 0; }
 .is-open .water { opacity: .22; }
 .water-layer { animation: ripple 12s ease-in-out infinite alternate; }
 .water-layer + .water-layer { animation-duration: 17s; animation-delay: -5s; }
+/* QR 위로 꽃잎이 지나가면 인식이 어려워 신청 칸이 보일 때는 잠시 숨깁니다. */
+.atmosphere { transition: opacity .4s; }
+.atmosphere.is-resting { opacity: 0; }
 @keyframes fall { 0% { opacity: 0; transform: translate3d(0,-30px,0) rotate(-20deg); } 12%,80% { opacity: .38; } 100% { opacity: 0; transform: translate3d(var(--drift),calc(100dvh + 180px),0) rotate(170deg); } }
 @keyframes glow { 0%,100% { opacity: .15; transform: translateY(0); } 50% { opacity: .8; transform: translateY(-18px); } }
 @keyframes ripple { to { transform: translateX(30px) translateY(-5px); } }
@@ -174,7 +177,11 @@ svg { display: block; flex-shrink: 0; }
 .book-title-line { display: block; white-space: nowrap; }
 .qr-placeholder { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; min-height: 160px; background: #f3f0fb; border-radius: 22px; color: var(--muted); font-size: var(--text-sm); }
 .qr-placeholder svg { width: 32px; height: 32px; }
-.qr-image { display: block; width: min(220px,100%); height: auto; margin: 24px auto; background: white; border: 12px solid white; }
+.apply-card { --qr-size: clamp(116px,calc(100vw - 236px),180px); display: grid; grid-template-columns: var(--qr-size) minmax(0,1fr); align-items: center; gap: 16px; margin-top: 24px; padding: 14px; background: #fff5cf; border-radius: 22px 22px 22px 8px; }
+.qr-image { display: block; width: 100%; height: auto; background: white; border-radius: 12px; }
+.apply-side { min-width: 0; display: grid; gap: 14px; text-align: center; font-size: var(--text-sm); line-height: 1.5; }
+.apply-button { padding-inline: 8px; background: var(--plum); border-color: var(--plum); color: var(--cream); white-space: nowrap; }
+.apply-button:hover { filter: brightness(1.2); }
 .share-section { text-align: center; }
 .share-section > p { font-size: var(--text-sm); color: var(--muted); margin-top: 12px; }
 .share-actions { margin-top: 24px; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
@@ -201,6 +208,8 @@ svg { display: block; flex-shrink: 0; }
 @media (min-aspect-ratio: 6/5) { .landscape { background-image: url('./story-garden-wide.jpg'); } }
 @media (min-width: 700px) { .invitation { border-inline: 1px solid #ffffffa8; } }
 @media (max-width: 359px) {
+  .apply-card { gap: 10px; padding: 10px; }
+  .apply-button { padding-inline: 4px; gap: 6px; }
   .invitation { padding-inline: 20px; }
   .welcome-art { margin-inline: -20px; }
   .title-list li { --cover-size: clamp(100px,calc(100vw - 200px),130px); gap: 12px; }
